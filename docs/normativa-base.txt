@@ -1,0 +1,228 @@
+**Normativa {{nombre_torneo}}**
+
+Presentación del torneo
+El presente reglamento establece las normas de competición y convivencia del {{nombre_torneo}}, torneo de fútbol base/amateur organizado por {{nombre_organizador}}. Este documento abarca todos los aspectos deportivos, logísticos y disciplinarios del evento, con el objetivo de garantizar una competición justa, segura y agradable para todos los participantes. 
+
+La competición se desarrollará en {{lugar_torneo}} durante las fechas {{fecha_inicio}} a {{fecha_fin}}, reuniendo a equipos de categoría base y amateur en un ambiente de respeto y deportividad. 
+
+La inscripción en el torneo supone la aceptación plena del presente reglamento por parte de todos los clubes, jugadores y cuerpo técnico participantes. 
+
+La organización se reserva el derecho de modificar estas normas si fuera necesario, informándolo oportunamente a los involucrados.
+
+
+Instalaciones y accesos
+Los partidos del {{nombre_torneo}} se disputarán en las instalaciones de {{nombre_instalacion}}, ubicadas en {{direccion_instalacion}}. Este recinto deportivo cuenta con {{numero_campos}} campos de fútbol de {{tipo_superficie}}, vestuarios para equipos y árbitros, zonas de calentamiento y áreas para el público. 
+
+El acceso a las instalaciones estará controlado por la organización: los equipos y personal acreditado deberán ingresar por la entrada de participantes, mientras que el público accederá por las zonas habilitadas para espectadores. 
+
+Durante el torneo, se señalizarán claramente los accesos, salidas de emergencia y zonas restringidas para garantizar la seguridad de todos. 
+
+Se recomienda a los equipos llegar con al menos {{minutos_anticipacion}} minutos de antelación a sus partidos para realizar los preparativos y el calentamiento correspondientes. 
+
+La organización no se hace responsable de objetos personales extraviados en el recinto, por lo que se aconseja no dejar pertenencias sin supervisión.
+
+
+Reglas de competición (duración, jugadores, sustituciones)
+El torneo se jugará de acuerdo con las Reglas de Juego y las normas adicionales de la Federación correspondiente, con las excepciones detalladas en esta normativa. 
+
+Todos los partidos tendrán una duración de {{duracion_partido_total}} divididos en {{mitades_partido}} tiempos de {{minutos_partido}} minutos cada uno, con un descanso de {{minutos_descanso}} minutos entre tiempos. 
+
+La modalidad de juego será {{modalidad_juego}} ({{jugadores_campo}} jugadores de campo más portero por equipo). Cada equipo puede inscribir hasta {{max_jugadores_equipo}} jugadores en el torneo, y convocar un máximo de {{max_jugadores_partido}} jugadores por partido. 
+
+Durante un encuentro se permitirán {{numero_sustituciones}} sustituciones; en la mayoría de categorías base se aplican cambios libres con reingreso, es decir, los jugadores sustituidos podrán volver a entrar más tarde. 
+
+Las sustituciones deberán realizarse siempre con la autorización del árbitro y por la zona determinada (generalmente, medio campo) cuando el juego esté detenido. 
+
+Todos los jugadores deben utilizar equipación reglamentaria unificada (camiseta con dorsal fijo, pantalón, medias, canilleras); en caso de coincidencia de colores, el equipo mencionado en segundo lugar (equipo visitante) deberá cambiar su uniforme, salvo acuerdo diferente entre ambos equipos. 
+
+Los partidos se disputarán con balones aportados por la organización, de tamaño y peso oficial según la categoría; la organización facilitará balones para el calentamiento cuando sea posible.
+
+
+Sistema de clasificación y desempates
+El sistema de competición podrá incluir una fase de grupos y eliminatorias, dependiendo del número de equipos participantes. En fase de grupos, la clasificación de los equipos se determinará por puntos obtenidos: 3 puntos por partido ganado, 1 punto por empate y 0 puntos por derrota. Si al finalizar la fase de grupos dos o más equipos empatan a puntos, se aplicarán sucesivamente los siguientes criterios de desempate:
+
+1. Resultado del enfrentamiento directo entre los equipos empatados (en caso de empate entre dos equipos; si son más de dos, este criterio se aplica una vez que el empate se reduzca a dos equipos).  
+
+2. Diferencia de goles global (goles marcados menos goles recibidos en todos los partidos de grupo).
+
+3. Mayor número de goles a favor en todos los partidos de grupo.
+
+4. Fair Play – Menor número de tarjetas (sumando tarjetas amarillas y rojas) acumuladas por el equipo en la fase de grupos.
+
+5. {{ if Sorteo: Sorteo – Si persistiera el empate, la organización realizará un sorteo (lanzamiento de moneda) para definir la posición final. }}
+{{ if Partido de desempate: Partido de desempate – Si persistiera el empate, se disputará un partido adicional de desempate para definir la posición final. }}
+{{ if Penalties: Penalties – Si persistiera el empate, la posición final se definirá mediante una tanda de penaltis entre los equipos implicados. }}
+
+<!-- Este bloque "En las fases eliminatorias" sólo será visible para los tonero con {{ torneo.modalidad !== 1 }}
+En las fases eliminatorias (octavos, cuartos, semifinales, final, u otros según formato), los cruces se jugarán a partido único de eliminación directa. 
+
+Si un partido de eliminatoria terminase empatado, se definirá al ganador mediante una tanda de penaltis conforme a las reglas FIFA. 
+
+La tanda inicial será de {{penaltis_iniciales}} lanzamientos por equipo (habitualmente 3 penaltis en torneos base, aunque puede ser 5 en categorías superiores); si tras esta serie persistiera el empate, se continuará con muerte súbita hasta desempatar. 
+
+No habrá prórroga en ninguna categoría, salvo que la organización lo indique expresamente. 
+
+Un partido no presentado (W.O.) se contabilizará con resultado 3-0 a favor del equipo contrario, salvo decisión distinta del Comité de Competición en casos excepcionales. 
+
+En cualquier situación no prevista de desempate o resultado (por ejemplo, suspensión de un encuentro), el Comité de Competición determinará la solución más adecuada, pudiendo optar por reanudar el encuentro, dar un resultado de oficio (3-0) o incluso la descalificación de uno o ambos equipos involucrados, según la gravedad del caso. -->
+
+
+Reglamento de comportamiento y sanciones
+El juego limpio (fair play) y el respeto deben primar durante todo el torneo. 
+
+Jugadores, entrenadores, delegados y demás integrantes de los equipos deberán comportarse de forma deportiva, respetuosa y cordial, tanto con los rivales como con árbitros, organizadores y público. 
+
+Se aplicará el siguiente régimen disciplinario de forma general:
+<!-- SELECTOR: Contarán las tarjetas / Sin normativa para tarjetas -->
+{{ if Contarán las tarjetas: Tarjetas amarillas: La acumulación de tarjetas amarillas durante el torneo podrá conllevar sanciones si así lo establece la organización (por ejemplo, {{amarillas_suspension}} tarjetas amarillas acumuladas implican suspensión de 1 partido). Dos amonestaciones (doble amarilla) en un mismo partido conllevarán la expulsión del jugador del encuentro en curso, pero no acarrearán suspensión para el siguiente partido, salvo que el reglamento particular del torneo estipule lo contrario.
+
+Tarjeta roja directa: La expulsión por roja directa implicará como mínimo 1 partido de suspensión (el siguiente partido del torneo).
+
+El Comité de Competición podrá ampliar la sanción a varios encuentros o la expulsión definitiva del torneo en función de la gravedad de la falta. }}
+Infracciones graves: Comportamientos violentos, agresiones físicas, insultos graves o conductas antideportivas de especial gravedad serán analizados por la organización. Estas conductas pueden ser sancionadas con expulsiones prolongadas e incluso la expulsión del jugador o del equipo del torneo. Por ejemplo, agresiones a jugadores o árbitros, menosprecios flagrantes, o provocar la suspensión intencionada de un partido conllevarán sanciones ejemplares.
+
+Responsabilidad del equipo: Cada club es responsable del comportamiento de sus integrantes (jugadores, cuerpo técnico) y de sus aficionados. Si la conducta de la afición de un equipo (ej. insultos o violencia desde la grada) provoca la suspensión de un partido o incidentes graves, el equipo podrá ser sancionado e incluso descalificado del torneo, a criterio de la organización. 
+
+Asimismo, los daños causados deliberadamente por miembros de un equipo en las instalaciones, equipamientos deportivos o alojamientos serán responsabilidad de dicho equipo, pudiendo exigirse reparaciones económicas y aplicarse sanciones deportivas.
+
+Comité de Competición: El torneo contará con un Comité de Competición o disciplina que revisará las incidencias graves ocurridas. Las decisiones del Comité en materia disciplinaria serán definitivas e inapelables. 
+
+Cualquier sanción no contemplada expresamente en este reglamento será resuelta por el Comité de acuerdo con la normativa deportiva general.
+
+Nota: Las tarjetas no se acumulan de un partido a otro a efectos de expulsión automática, excepto si la organización lo ha indicado previamente (por ejemplo, en torneos cortos puede optarse por "limpiar" las tarjetas amarillas antes de semifinales). En todos los casos, la organización informará a los delegados de equipo acerca de las sanciones aplicadas a sus jugadores antes del siguiente partido.
+
+
+Reglas de documentación e identificación de jugadores
+Antes de comenzar el torneo, cada equipo deberá presentar a la organización la lista de jugadores inscritos, con nombre completo y fecha de nacimiento, junto con la documentación requerida de cada jugador. Todos los jugadores deberán identificarse con un documento oficial (DNI, pasaporte o ficha federativa en vigor) para poder participar. 
+
+En el momento de la acreditación inicial, y antes de cada partido, los delegados de equipo deberán tener disponibles los documentos originales de identidad de sus jugadores (no se admitirán fotocopias). 
+
+La organización o los árbitros podrán requerir la verificación de la identidad y edad de cualquier jugador en cualquier momento del torneo. 
+
+Solo podrán participar en el torneo los jugadores correctamente inscritos en la lista oficial antes del inicio de la competición. 
+
+No se permite que un jugador actúe con dos equipos diferentes del torneo, ni siquiera si son del mismo club, salvo autorización expresa de la organización (por ejemplo, en caso de sustitución por lesión y siempre que no vulnere la equidad deportiva). 
+
+Asimismo, los jugadores no federados o que no tengan ficha en vigor deberán aportar un documento de identidad válido para su control. 
+
+En cuanto a las categorías de edad, se permite la participación de jugadores de una categoría inferior en un equipo de categoría superior (ejemplo: un jugador más joven puede “subir” de categoría) para completar plantillas, pero está terminantemente prohibido alinear jugadores de mayor edad en una categoría menor. 
+
+El incumplimiento de esta norma (alineación indebida por edad o identidad falsa) supondrá la derrota por 0-3 en el partido correspondiente y posible expulsión del equipo del torneo. 
+
+Previo a cada encuentro, si la organización lo indica explicitamente, cada equipo rellenará la hoja de alineación con los jugadores que van a disputar el partido, indicando sus dorsales, y la entregará al árbitro o personal de organización designado. Ningún partido comenzará sin que se haya realizado este trámite y ambos equipos tengan el visto bueno para jugar. 
+
+Si un equipo desea impugnar la participación de algún jugador rival por supuesta infracción (edad irregular, no inscrito, etc.), deberá comunicarlo antes de finalizar el partido al delegado de campo o al árbitro. 
+
+En caso de reclamación formal, el jugador señalado y el delegado del equipo deberán presentarse ante el Comité de Competición del torneo, que resolverá la protesta de manera definitiva. 
+
+Las decisiones del Comité sobre documentación e identidad serán inapelables y, mientras no haya veredicto, el jugador cuestionado no podrá seguir jugando.
+
+
+Información logística (contacto, comida, aparcamiento, entradas)
+La organización del {{nombre_torneo}} pone a disposición de los participantes y asistentes los siguientes datos de contacto para información o incidencias: Teléfono: {{telefono_contacto}} – Email: {{email_contacto}}. 
+
+Cualquier duda sobre el reglamento o la logística del torneo podrá consultarse con el Delegado de Organización, {{nombre_contacto_organizador}}, presente en las instalaciones durante el evento. 
+
+En cuanto a la alimentación, el recinto deportivo contará con servicio de bar/cafetería abierto durante la competición, donde se podrán adquirir bebidas y comida ligera. 
+
+Adicionalmente, {{nombre_organizador}} ofrecerá a los equipos participantes agua para los partidos y puntos de hidratación en los campos de juego. 
+
+Si el torneo abarca todo el día o varios días, la organización proporcionará información sobre opciones de comida para los equipos (por ejemplo, menús en restaurante concertado o entrega de picnic, si aplica) y comunicará los horarios de comida que deberán respetarse
+
+
+Reglamento específico del recinto (vestuarios, acceso a zonas restringidas)
+Para garantizar el buen uso de las instalaciones, se establecen las siguientes normas específicas del recinto:
+
+Vestuarios: Los equipos tendrán a su disposición vestuarios asignados, que podrán usar antes y después de cada partido. 
+
+Es responsabilidad de cada equipo mantener su vestuario en buen estado, limpio y sin daños, depositando la basura en papeleras y haciendo un uso adecuado de duchas y mobiliario. 
+
+Los/las delegados/as de cada equipo serán responsables de sus jugadores en caso de daños en los vestuarios u otras instalaciones provocados por su equipo, debiendo asumir los costes de reparación si correspondiera. 
+
+Se recomienda no dejar objetos de valor en los vestuarios; la organización no se hace responsable de robos o pérdidas en estos espacios. 
+
+Al finalizar su uso, cada equipo deberá retirar sus pertenencias y dejar el vestuario libre a la brevedad para el siguiente usuario.
+
+Zonas restringidas y seguridad: Únicamente las personas acreditadas (jugadores inscritos, cuerpo técnico, árbitros y personal autorizado) podrán acceder al terreno de juego y a las áreas técnicas durante los partidos. 
+
+Queda prohibida la entrada al campo de juego de espectadores u otras personas no autorizadas, antes, durante o después de los encuentros, salvo en eventos protocolarios organizados (ej. ceremonia de premios). 
+
+Del mismo modo, zonas como vestuarios del equipo contrario, vestuarios arbitrales, sala de organización, y área de control técnico son de acceso restringido exclusivamente al personal correspondiente. 
+
+El incumplimiento de estas normas de acceso podrá suponer sanciones o la expulsión del recinto de los infractores.
+
+Normas de convivencia en la instalación: Todos los participantes y asistentes deberán acatar las normas y las indicaciones del personal de la organización. 
+
+Está prohibido fumar en las zonas interiores y en las áreas próximas al terreno de juego, de acuerdo con la legislación vigente para recintos deportivos. 
+
+Igualmente, no se permite el consumo de alcohol ni de sustancias ilícitas dentro de la instalación. 
+
+Se solicita mantener el recinto limpio, utilizando las papeleras distribuidas por el mismo. 
+
+Cualquier conducta inapropiada (vandalismo, molestias a otros usuarios, ruido excesivo, etc.) podrá derivar en la expulsión del recinto de los implicados y, si corresponde, en sanciones deportivas para su equipo. 
+
+En caso de emergencia o evacuación, se deberán seguir las instrucciones del personal de seguridad y dirigirse con calma hacia las salidas de emergencia señalizadas.
+
+El cumplimiento de estas normas de recinto es fundamental para el desarrollo exitoso del torneo. La organización podrá tomar medidas disciplinarias ante cualquier infracción, que podrían incluir la descalificación del equipo involucrado si las violaciones a las normas del recinto comprometen gravemente la competición o la seguridad de los participantes.
+
+
+Árbitros y decisiones técnicas
+Los partidos del {{nombre_torneo}} serán dirigidos por árbitros oficiales, designados por la organización en colaboración con los comités arbitrales correspondientes. 
+
+En la medida de lo posible, los árbitros pertenecerán a colegios federados y contarán con la experiencia necesaria. 
+
+Para encuentros de fases finales, la organización podrá asignar árbitros asistentes (jueces de línea) adicionales si lo considera oportuno. La autoridad del árbitro es máxima durante el desarrollo del partido: todas las decisiones que tome en el terreno de juego sobre cuestiones de hecho (goles, faltas, disciplina durante el partido, tiempo de juego) son definitivas y no podrán ser protestadas una vez concluido el encuentro. 
+
+Se solicita a todos los participantes acatar las decisiones arbitrales con respeto, incluso en caso de desacuerdo. 
+
+Si se produjera una situación excepcional como la suspensión de un partido debido a causas meteorológicas, incidentes de público, fallos de iluminación u otros supuestos de fuerza mayor, la resolución quedará en manos de la organización/Comité de Competición. 
+
+Dicho Comité valorará las circunstancias y podrá decidir entre varias opciones: reanudar el partido desde el minuto de la suspensión, repetir el partido completo en otra fecha/horario, dar por válido el marcador existente en el momento de la suspensión, o dar el partido por finalizado con un resultado determinado (por ejemplo 0-0 o 0-3). 
+
+La decisión será tomada buscando la solución más justa y práctica, y será comunicada a los delegados de los equipos implicados lo antes posible. 
+
+En cuanto a reclamaciones técnicas o protestas formales: cualquier reclamación relacionada con la competición (por ejemplo, alineación indebida del rival, errores en la aplicación del reglamento, etc.) deberá ser presentada por escrito al Comité de Competición dentro de las {{horas_reclamacion}} horas posteriores al encuentro en cuestión. 
+
+La reclamación debe ser interpuesta por el delegado oficial del equipo y entregada a la organización. 
+
+No se admitirán protestas sobre decisiones arbitrales estrictamente deportivas, como goles anulados, fueras de juego o tarjetas mostradas, ya que son juicios propios del árbitro durante el partido y son inapelables. 
+
+El Comité de Competición revisará las reclamaciones admitidas y emitirá un veredicto basado en este reglamento y las normas federativas aplicables; su decisión será inapelable y se comunicará a las partes involucradas. 
+
+En caso de reclamaciones contra la elegibilidad de un jugador rival (por edad o identidad), se seguirá el procedimiento descrito en el apartado de documentación de jugadores. 
+
+Por último, la organización se reserva la facultad de introducir medidas técnicas adicionales para mejorar el desarrollo del torneo (por ejemplo, uso de sistema de anotación electrónica, cronometradores oficiales, delegado de campo para supervisar actas, etc.). 
+
+Cualquier directriz técnica adicional será comunicada a los equipos antes del inicio de la competición o en la reunión de delegados previa.
+
+
+Seguro, responsabilidad y exenciones legales
+Cada club participante deberá garantizar que todos sus jugadores y miembros del cuerpo técnico cuenten con un seguro deportivo o médico vigente que cubra eventuales lesiones o accidentes durante el torneo. 
+
+Es obligatorio, por normativa deportiva, que los jugadores federados tengan licencia en vigor (lo que incluye seguro de la mutualidad correspondiente); en caso de jugadores no federados, el equipo deberá contratar un seguro privado para ellos o asumir responsabilidad por cualquier incidencia. 
+
+La organización podrá disponer de un seguro de accidentes colectivo que cubra las lesiones ocurridas durante los partidos del torneo. 
+
+Si existiera dicho seguro, el delegado de cada equipo deberá completar los formularios o partes de accidente proporcionados por la organización en caso de lesión, para que el jugador pueda recibir atención médica a cargo de la póliza. 
+
+En cualquier caso, ante una emergencia médica, la organización facilitará la asistencia necesaria (ambulancia, primeros auxilios en campo) y derivará al jugador al centro médico u hospital más cercano si es requerido. 
+
+Responsabilidad: La participación en el {{nombre_torneo}} se realiza bajo la responsabilidad de cada jugador y club. {{nombre_organizador}} no se hace responsable de lesiones, enfermedades o accidentes que pudieran sufrir los participantes durante los entrenamientos, partidos o estancia en la competición, más allá de la cobertura que ofrezca el seguro mencionado. 
+
+Del mismo modo, la organización no se responsabiliza de los robos, hurtos o daños materiales que pudieran ocurrir en pertenencias de los participantes o asistentes, tanto dentro como fuera de los recintos deportivos. 
+
+Se aconseja a los equipos que no dejen objetos de valor sin vigilancia y utilicen las cajas de seguridad de hoteles (si aplica) para guardar documentos o artículos importantes. 
+
+La organización del torneo queda exenta de responsabilidad legal por cualquier suceso que exceda su control directo, incluyendo pero no limitado a: condiciones meteorológicas extremas, desastres naturales, cortes de suministro, actos de autoridad, situaciones de orden público o cualquier evento de fuerza mayor que obligue a alterar el desarrollo normal del torneo. 
+
+En casos así, {{nombre_organizador}} se reserva el derecho de suspender, posponer o cancelar partidos o el torneo en su totalidad si fuera necesario, sin asumir obligación de reembolso de gastos a los equipos, aunque se intentará buscar soluciones de reprogramación en la medida de lo posible. 
+
+Mediante la inscripción y participación en el torneo, todos los clubes y jugadores declaran conocer y aceptar las normas aquí expuestas, así como eximir de responsabilidad a la organización y patrocinadores del evento por cualquier reclamación derivada de riesgos inherentes a la práctica deportiva. 
+
+Se recomienda a los equipos tener a disposición los contactos de emergencia y conocer la ubicación de centros médicos u hospitales cercanos. 
+
+Asimismo, todos los participantes deberán cumplir con la normativa legal vigente (por ejemplo, en materia de protección de menores, antidopaje, etc.). 
+
+Cualquier situación no contemplada en este reglamento será resuelta por la organización conforme a la buena fe deportiva y a la reglamentación federativa aplicable, informando debidamente a las partes implicadas. 
+
+Fuente de la normativa: Este reglamento base ha sido elaborado tomando como referencia reglamentos de torneos nacionales e internacionales de fútbol base y amateur, con el fin de ofrecer un marco completo y profesional que pueda adaptarse a distintas competiciones.

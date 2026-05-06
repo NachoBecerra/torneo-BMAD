@@ -1,0 +1,347 @@
+﻿diff --git a/__tests__/middleware/auditLog.test.ts b/__tests__/middleware/auditLog.test.ts
+new file mode 100644
+index 0000000..d25f5c9
+--- /dev/null
++++ b/__tests__/middleware/auditLog.test.ts
+@@ -0,0 +1,236 @@
++/**
++ * @jest-environment node
++ */
++// __tests__/middleware/auditLog.test.ts
++// Tests de integraci├│n del helper logAudit
++// Usa mocks de Jest para db ÔÇö no requiere conexi├│n a PostgreSQL activa
++
++import { logAudit, type AuditParams } from "../../src/server/middleware/auditLog";
++
++// Mock del m├│dulo db para no requerir conexi├│n real en tests
++const mockAuditLogCreate = jest.fn().mockResolvedValue({ id: "audit-test-id" });
++
++jest.mock("../../src/server/db", () => ({
++  db: {
++    auditLog: {
++      create: (...args: unknown[]) => mockAuditLogCreate(...args),
++    },
++  },
++}));
++
++describe("logAudit helper", () => {
++  const mockUserId = "user-test-123";
++  const mockEntityId = "entity-test-456";
++
++  beforeEach(() => {
++    jest.clearAllMocks();
++  });
++
++  describe("AC1 + AC3 ÔÇö CREATE: persiste con beforeState null", () => {
++    it("llama a db.auditLog.create con todos los campos requeridos", async () => {
++      const params: AuditParams = {
++        entityType: "tournament",
++        entityId: mockEntityId,
++        action: "CREATE",
++        changedById: mockUserId,
++        beforeState: null,
++        afterState: { id: mockEntityId, name: "Torneo Test", state: "EN_FORMACION" },
++      };
++
++      await logAudit(params);
++
++      expect(mockAuditLogCreate).toHaveBeenCalledTimes(1);
++      expect(mockAuditLogCreate).toHaveBeenCalledWith({
++        data: {
++          entityType: "tournament",
++          entityId: mockEntityId,
++          action: "CREATE",
++          changedById: mockUserId,
++          beforeState: undefined, // null ÔåÆ undefined para Prisma (campo opcional)
++          afterState: { id: mockEntityId, name: "Torneo Test", state: "EN_FORMACION" },
++          reason: undefined,
++        },
++      });
++    });
++
++    it("beforeState null se convierte en undefined para Prisma", async () => {
++      await logAudit({
++        entityType: "team",
++        entityId: mockEntityId,
++        action: "CREATE",
++        changedById: mockUserId,
++        beforeState: null,
++        afterState: { id: mockEntityId, name: "Equipo FC" },
++      });
++
++      const callArgs = mockAuditLogCreate.mock.calls[0][0] as { data: { beforeState: unknown } };
++      // null ÔåÆ undefined: Prisma interpreta undefined como "omitir campo" (almacena NULL en DB)
++      expect(callArgs.data.beforeState).toBeUndefined();
++    });
++  });
++
++  describe("AC4 ÔÇö UPDATE: persiste beforeState y afterState", () => {
++    it("llama a db.auditLog.create con beforeState y afterState correctos", async () => {
++      const before = { id: mockEntityId, state: "PENDING", version: 1 };
++      const after = { id: mockEntityId, state: "IN_PROGRESS", version: 2 };
++
++      await logAudit({
++        entityType: "match",
++        entityId: mockEntityId,
++        action: "UPDATE",
++        changedById: mockUserId,
++        beforeState: before,
++        afterState: after,
++      });
++
++      const callArgs = mockAuditLogCreate.mock.calls[0][0] as {
++        data: { beforeState: unknown; afterState: unknown };
++      };
++      expect(callArgs.data.beforeState).toEqual(before);
++      expect(callArgs.data.afterState).toEqual(after);
++    });
++
++    it("incluye reason cuando se proporciona", async () => {
++      await logAudit({
++        entityType: "match",
++        entityId: mockEntityId,
++        action: "UPDATE",
++        changedById: mockUserId,
++        beforeState: { scheduledAt: "2026-05-10T10:00:00Z" },
++        afterState: { scheduledAt: "2026-05-12T15:00:00Z" },
++        reason: "Admin cambi├│ horario por lluvia",
++      });
++
++      const callArgs = mockAuditLogCreate.mock.calls[0][0] as {
++        data: { reason: string };
++      };
++      expect(callArgs.data.reason).toBe("Admin cambi├│ horario por lluvia");
++    });
++  });
++
++  describe("AC2 ÔÇö ATTEMPTED_FORBIDDEN: persiste sin modificar entidad objetivo", () => {
++    it("registra el intento denegado y no lanza excepci├│n", async () => {
++      const existingMatch = { id: mockEntityId, state: "COMPLETED", homeGoals: 2, awayGoals: 1 };
++
++      await logAudit({
++        entityType: "match",
++        entityId: mockEntityId,
++        action: "ATTEMPTED_FORBIDDEN",
++        changedById: mockUserId,
++        beforeState: existingMatch,
++        afterState: {
++          attempted: { homeGoals: 3 },
++          reason: "Match is COMPLETED and immutable",
++        },
++      });
++
++      // Debe haber registrado el audit
++      expect(mockAuditLogCreate).toHaveBeenCalledTimes(1);
++      const callArgs = mockAuditLogCreate.mock.calls[0][0] as {
++        data: { action: string; afterState: { reason: string } };
++      };
++      expect(callArgs.data.action).toBe("ATTEMPTED_FORBIDDEN");
++      expect(callArgs.data.afterState.reason).toBe("Match is COMPLETED and immutable");
++    });
++
++    it("el partido original no es modificado (logAudit no ejecuta updates)", async () => {
++      // logAudit SOLO escribe en audit_logs, nunca actualiza la entidad original
++      // Verificamos que solo se llam├│ auditLog.create y nada m├ís
++      await logAudit({
++        entityType: "match",
++        entityId: mockEntityId,
++        action: "ATTEMPTED_FORBIDDEN",
++        changedById: mockUserId,
++        beforeState: { id: mockEntityId, state: "COMPLETED" },
++        afterState: { attempted: { homeGoals: 5 }, reason: "Match is COMPLETED and immutable" },
++      });
++
++      expect(mockAuditLogCreate).toHaveBeenCalledTimes(1);
++      // Si hubiera alg├║n mock de match.update, no deber├¡a haber sido llamado
++    });
++  });
++
++  describe("AC5 ÔÇö entityType, entityId, changedById, changedAt est├ín populados", () => {
++    it("todos los campos de identificaci├│n se pasan a db.auditLog.create", async () => {
++      await logAudit({
++        entityType: "standings",
++        entityId: "standings-789",
++        action: "UPDATE",
++        changedById: "user-actor-001",
++        beforeState: { points: 6 },
++        afterState: { points: 9 },
++      });
++
++      const callArgs = mockAuditLogCreate.mock.calls[0][0] as {
++        data: {
++          entityType: string;
++          entityId: string;
++          changedById: string;
++        };
++      };
++      expect(callArgs.data.entityType).toBe("standings");
++      expect(callArgs.data.entityId).toBe("standings-789");
++      expect(callArgs.data.changedById).toBe("user-actor-001");
++      // changedAt es manejado por Prisma via @default(now()) ÔÇö no se pasa en data
++    });
++  });
++
++  describe("Manejo de errores ÔÇö fallo silencioso", () => {
++    it("no lanza excepci├│n cuando db.auditLog.create falla", async () => {
++      mockAuditLogCreate.mockRejectedValueOnce(new Error("DB connection lost"));
++
++      // No debe lanzar ÔÇö el helper captura el error silenciosamente
++      await expect(
++        logAudit({
++          entityType: "match",
++          entityId: mockEntityId,
++          action: "UPDATE",
++          changedById: mockUserId,
++          beforeState: { state: "PENDING" },
++          afterState: { state: "COMPLETED" },
++        }),
++      ).resolves.toBeUndefined();
++    });
++
++    it("loggea el error en consola cuando falla", async () => {
++      const consoleSpy = jest.spyOn(console, "error").mockImplementation(() => undefined);
++      mockAuditLogCreate.mockRejectedValueOnce(new Error("Timeout"));
++
++      await logAudit({
++        entityType: "tournament",
++        entityId: mockEntityId,
++        action: "DELETE",
++        changedById: mockUserId,
++        beforeState: { id: mockEntityId },
++        afterState: { deleted: true },
++      });
++
++      expect(consoleSpy).toHaveBeenCalledWith(
++        expect.stringContaining("[auditLog] Failed to write audit entry"),
++        expect.any(String),
++      );
++      consoleSpy.mockRestore();
++    });
++  });
++
++  describe("AC1 ÔÇö DELETE: persiste con afterState descriptivo", () => {
++    it("registra DELETE con beforeState del objeto eliminado", async () => {
++      const deletedEntity = { id: mockEntityId, name: "Field A", active: true };
++
++      await logAudit({
++        entityType: "field",
++        entityId: mockEntityId,
++        action: "DELETE",
++        changedById: mockUserId,
++        beforeState: deletedEntity,
++        afterState: { deleted: true },
++      });
++
++      const callArgs = mockAuditLogCreate.mock.calls[0][0] as {
++        data: { action: string; beforeState: typeof deletedEntity };
++      };
++      expect(callArgs.data.action).toBe("DELETE");
++      expect(callArgs.data.beforeState).toEqual(deletedEntity);
++    });
++  });
++});
+diff --git a/src/server/middleware/auditLog.ts b/src/server/middleware/auditLog.ts
+new file mode 100644
+index 0000000..c6bb486
+--- /dev/null
++++ b/src/server/middleware/auditLog.ts
+@@ -0,0 +1,99 @@
++import { type AuditAction, Prisma } from "~/generated/prisma";
++import { db } from "~/server/db";
++
++/**
++ * Par├ímetros requeridos para registrar una entrada de audit trail.
++ */
++export interface AuditParams {
++  /** Tipo de entidad afectada, e.g. "match" | "tournament" | "standings" | "team" | "field" */
++  entityType: string;
++  /** ID de la entidad afectada */
++  entityId: string;
++  /** Acci├│n realizada: CREATE | UPDATE | DELETE | ATTEMPTED_FORBIDDEN */
++  action: AuditAction;
++  /** userId del actor ÔÇö obtenido de ctx.session.user.id en tRPC procedures */
++  changedById: string;
++  /** Estado previo de la entidad. Debe ser null para acciones CREATE */
++  beforeState: Record<string, unknown> | null;
++  /**
++   * Estado resultante de la entidad tras la mutaci├│n.
++   * Para ATTEMPTED_FORBIDDEN, incluir descripci├│n del intento denegado.
++   */
++  afterState: Record<string, unknown>;
++  /** Raz├│n opcional del cambio, e.g. "Admin forz├│ cambio de horario" */
++  reason?: string;
++}
++
++/**
++ * Registra una entrada de audit trail en la tabla `audit_logs`.
++ *
++ * Debe ser llamada expl├¡citamente desde cada tRPC mutation despu├®s de ejecutar la operaci├│n.
++ * Los fallos de escritura en audit son silenciosos y no bloquean la operaci├│n principal.
++ *
++ * ---
++ *
++ * **PATR├ôN: Mutaci├│n normal (CREATE / UPDATE / DELETE)**
++ * ```typescript
++ * // En un tRPC router procedure:
++ * const before = await ctx.db.match.findUniqueOrThrow({ where: { id } });
++ * const updated = await ctx.db.match.update({ where: { id }, data: { ... } });
++ * await logAudit({
++ *   entityType: "match",
++ *   entityId: id,
++ *   action: "UPDATE",
++ *   changedById: ctx.session.user.id,
++ *   beforeState: before,
++ *   afterState: updated,
++ * });
++ * ```
++ *
++ * **PATR├ôN: Inmutabilidad de partidos (ATTEMPTED_FORBIDDEN)**
++ * ```typescript
++ * // Verificar inmutabilidad ANTES de ejecutar la mutaci├│n:
++ * if (match.state === "COMPLETED") {
++ *   await logAudit({
++ *     entityType: "match",
++ *     entityId: id,
++ *     action: "ATTEMPTED_FORBIDDEN",
++ *     changedById: ctx.session.user.id,
++ *     beforeState: match,
++ *     afterState: { attempted: input, reason: "Match is COMPLETED and immutable" },
++ *   });
++ *   throw new TRPCError({
++ *     code: "FORBIDDEN",
++ *     message: "Cannot modify a completed match",
++ *   });
++ * }
++ * // Si llega aqu├¡, el partido es mutable ÔÇö proceder con la mutaci├│n
++ * ```
++ *
++ * @param params - Datos del evento a registrar
++ */
++export async function logAudit(params: AuditParams): Promise<void> {
++  try {
++    await db.auditLog.create({
++      data: {
++        entityType: params.entityType,
++        entityId: params.entityId,
++        action: params.action,
++        changedById: params.changedById,
++        // null (CREATE) ÔåÆ undefined: Prisma omite el campo y almacena NULL en DB (campo Json?)
++        beforeState:
++          params.beforeState !== null
++            ? (params.beforeState as Prisma.InputJsonValue)
++            : undefined,
++        afterState: params.afterState as Prisma.InputJsonValue,
++        reason: params.reason,
++      },
++    });
++  } catch (error) {
++    // Los fallos de audit no deben interrumpir la operaci├│n principal.
++    // En producci├│n, escalar a un sistema de alertas (post-MVP).
++    // No volcar el objeto `error` crudo: PrismaClientKnownRequestError incluye
++    // `meta`/query con datos de la fila que se intent├│ escribir (posible PII en beforeState/afterState).
++    console.error(
++      `[auditLog] Failed to write audit entry for ${params.entityType}/${params.entityId}:`,
++      error instanceof Error ? error.message : String(error),
++    );
++  }
++}

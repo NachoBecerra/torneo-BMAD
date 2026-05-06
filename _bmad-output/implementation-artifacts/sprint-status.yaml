@@ -1,0 +1,187 @@
+# ============================================================================
+# SPRINT STATUS TRACKING
+# ============================================================================
+# Generated: 2026-05-05T00:00:00Z
+# Last Updated: 2026-05-05T00:00:00Z
+# Project: torneo-BMAD
+# Project Key: NOKEY
+# Tracking System: file-system
+# Story Location: {project-root}/_bmad-output/implementation-artifacts
+#
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Epic Status Transitions:
+#   - backlog → in-progress: Automatically when first story is created (via create-story)
+#   - in-progress → done: Manually when all stories reach 'done' status
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review (via Dev's code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when first story is created
+# - Stories can be worked in parallel if team capacity allows
+# - Developer typically creates next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+# ============================================================================
+
+generated: 2026-05-05T00:00:00Z
+last_updated: 2026-05-06T00:00:00Z
+project: torneo-BMAD
+project_key: NOKEY
+tracking_system: file-system
+story_location: _bmad-output/implementation-artifacts
+
+development_status:
+  # ────────────────────────────────────────────────────────────────────────
+  # EPIC 1: Infraestructura Base, Authentication, RBAC & i18n
+  # ────────────────────────────────────────────────────────────────────────
+  epic-1: in-progress
+  1-1-inicializar-proyecto-con-t3-stack: done
+  1-2-configurar-postgresql-y-prisma-schema-base: done
+  1-3-crear-audit-trail-table-y-middleware: done
+  1-4-integrar-keycloak-con-nextauth-js: backlog
+  1-5-implementar-rbac-roles-y-permissions: backlog
+  1-6-crear-dashboard-login-y-home-page: backlog
+  1-7-implement-protected-routes-y-middleware: backlog
+  1-8-configurar-i18n-infrastructure-next-i18next: backlog
+  1-9-crear-traduccion-base-espanol-e-ingles: backlog
+  epic-1-retrospective: optional
+
+  # ────────────────────────────────────────────────────────────────────────
+  # EPIC 2: Wizard de Creación de Torneos (Modalidades)
+  # ────────────────────────────────────────────────────────────────────────
+  epic-2: backlog
+  2-1-crear-modal-de-seleccion-de-tipo-de-torneo: backlog
+  2-2-implementar-configuracion-dinamicas-por-tipo-json-schema: backlog
+  2-3-crear-paso-2-configuracion-de-equipos: backlog
+  2-4-crear-paso-3-campos-y-horarios: backlog
+  2-5-crear-paso-4-configuracion-de-desempate: backlog
+  2-6-crear-paso-5-review-y-crear-torneo: backlog
+  2-7-agregar-formulario-de-datos-de-normativa-step-5-wizard: backlog
+  2-8-generar-y-descargar-normativa-como-pdf: backlog
+  epic-2-retrospective: optional
+
+  # ────────────────────────────────────────────────────────────────────────
+  # EPIC 3: Gestión de Equipos & Campos (Libraries Compartidas)
+  # ────────────────────────────────────────────────────────────────────────
+  epic-3: backlog
+  3-1-crear-library-de-equipos-para-creador: backlog
+  3-2-permitir-crear-categorias-de-mismo-equipo: backlog
+  3-3-implementar-comparticion-de-library-read-only-para-otros-creadores: backlog
+  3-4-crear-library-de-campos: backlog
+  3-5-implementar-importacion-de-equipos-a-torneo: backlog
+  3-6-cambiar-equipo-en-torneo: backlog
+  3-7-marcar-equipos-como-no-disponibles: backlog
+  epic-3-retrospective: optional
+
+  # ────────────────────────────────────────────────────────────────────────
+  # EPIC 4: Modalidades Tournament & Calendarios Dinámicos
+  # ────────────────────────────────────────────────────────────────────────
+  epic-4: backlog
+  4-1-implementar-generador-de-calendario-para-modalidad-liga: backlog
+  4-2-implementar-generador-de-grupos-y-calendario-para-modalidad-hibrida-basica: backlog
+  4-3-crear-configuracion-de-desempate-aplicable: backlog
+  4-4-auto-completar-calendario-cuando-equipos-se-anaden: backlog
+  4-5-permitir-cambio-manual-de-horarios-de-partidos: backlog
+  4-6-implementar-generador-de-calendario-para-modalidad-eliminatoria: backlog
+  4-7-implementar-generador-de-calendario-para-modalidad-hibrida-avanzada: backlog
+  4-8-trigger-calendar-regeneration-on-team-change: backlog
+  epic-4-retrospective: optional
+
+  # ────────────────────────────────────────────────────────────────────────
+  # EPIC 5: Real-Time Broadcasting & WebSockets
+  # ────────────────────────────────────────────────────────────────────────
+  epic-5: backlog
+  5-1-configurar-websocket-server-en-nextjs-api-routes: backlog
+  5-2-implementar-typed-event-emitter: backlog
+  5-3-conectar-redis-pubsub-para-broadcasting: backlog
+  5-4-implementar-reconexion-con-exponential-backoff: backlog
+  5-5-enviar-actualizaciones-de-clasificacion-en-tiempo-real: backlog
+  5-6-sincronizar-cambios-de-equipos-en-tiempo-real: backlog
+  epic-5-retrospective: optional
+
+  # ────────────────────────────────────────────────────────────────────────
+  # EPIC 6A: Creator Dashboard
+  # ────────────────────────────────────────────────────────────────────────
+  epic-6a: backlog
+  6a-1-crear-dashboard-del-creador-vision-general-de-torneos: backlog
+  6a-2-crear-vista-de-detalle-de-torneo-para-creador: backlog
+  6a-3-permitir-creator-editar-detalles-de-torneo: backlog
+  6a-4-gestionar-administradores-anadir-eliminar-permisos: backlog
+  6a-5-cambiar-estado-de-torneo: backlog
+  epic-6a-retrospective: optional
+
+  # ────────────────────────────────────────────────────────────────────────
+  # EPIC 6B: Admin Dashboard & Ingreso de Resultados
+  # ────────────────────────────────────────────────────────────────────────
+  epic-6b: backlog
+  6b-1-crear-dashboard-del-administrador-ingreso-de-resultados: backlog
+  6b-2-crear-modal-de-ingreso-de-resultados-rapido: backlog
+  6b-3-permitir-admin-cambiar-horarios-y-campos-de-partidos: backlog
+  epic-6b-retrospective: optional
+
+  # ────────────────────────────────────────────────────────────────────────
+  # EPIC 6C: Spectator Dashboard
+  # ────────────────────────────────────────────────────────────────────────
+  epic-6c: backlog
+  6c-1-crear-vista-de-espectador-navegacion-de-torneo: backlog
+  6c-2-implementar-vista-clasificacion-standings: backlog
+  6c-3-implementar-vista-partidos-y-calendario: backlog
+  6c-4-implementar-vista-equipos: backlog
+  6c-5-implementar-vista-estadisticas: backlog
+  6c-6-implementar-vista-bracket-eliminatoria: backlog
+  epic-6c-retrospective: optional
+
+  # ────────────────────────────────────────────────────────────────────────
+  # EPIC 7: Publicidad & Sistema de Monetización
+  # ────────────────────────────────────────────────────────────────────────
+  epic-7: backlog
+  7-1-crear-modelo-de-slots-de-publicidad: backlog
+  7-2-permitir-sponsor-subir-creativa-banner: backlog
+  7-3-mostrar-banners-en-vistas-de-espectador: backlog
+  7-4-rastrear-visualizaciones-de-banners: backlog
+  7-5-dashboard-de-sponsor-ver-analytics: backlog
+  epic-7-retrospective: optional
+
+  # ────────────────────────────────────────────────────────────────────────
+  # EPIC 8: URLs, QR & Compartición Social
+  # ────────────────────────────────────────────────────────────────────────
+  epic-8: backlog
+  8-1-generar-url-unica-y-shareable-por-torneo: backlog
+  8-2-generar-codigo-qr-dinamico: backlog
+  8-3-crear-meta-tags-dinamicos-para-seo-y-redes-sociales: backlog
+  8-4-implementar-seo-basico-sitemap-canonical-tags: backlog
+  epic-8-retrospective: optional
+
+  # ────────────────────────────────────────────────────────────────────────
+  # EPIC 9: Audit Trail & Persistencia de Datos
+  # ────────────────────────────────────────────────────────────────────────
+  epic-9: backlog
+  9-1-registrar-todos-los-cambios-en-audit-log: backlog
+  9-2-implementar-query-de-audit-trail-para-debugging: backlog
+  9-3-prevenir-perdida-de-datos-en-desconexiones: backlog
+  9-4-permitir-usuario-restaurar-sesion: backlog
+  epic-9-retrospective: optional
+
+# ============================================================================
+# SUMMARY
+# ============================================================================
+# Total Epics: 11
+# Total Stories: 56
+# Total Retrospectives: 11
+# Grand Total: 78 items
+# ============================================================================
