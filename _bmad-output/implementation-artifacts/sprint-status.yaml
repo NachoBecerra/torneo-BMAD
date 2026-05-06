@@ -39,7 +39,7 @@
 # ============================================================================
 
 generated: 2026-05-05T00:00:00Z
-last_updated: 2026-05-06T00:00:00Z
+last_updated: 2026-05-06T18:00:00Z
 project: torneo-BMAD
 project_key: NOKEY
 tracking_system: file-system
@@ -53,7 +53,7 @@ development_status:
   1-1-inicializar-proyecto-con-t3-stack: done
   1-2-configurar-postgresql-y-prisma-schema-base: done
   1-3-crear-audit-trail-table-y-middleware: done
-  1-4-integrar-keycloak-con-nextauth-js: backlog
+  1-4-integrar-keycloak-con-nextauth-js: done
   1-5-implementar-rbac-roles-y-permissions: backlog
   1-6-crear-dashboard-login-y-home-page: backlog
   1-7-implement-protected-routes-y-middleware: backlog

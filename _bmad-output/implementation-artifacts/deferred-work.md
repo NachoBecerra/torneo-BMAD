@@ -2,6 +2,28 @@
 
 ---
 
+## Deferred from: code review de 1-4-integrar-keycloak-con-nextauth-js (2026-05-06, second pass)
+
+- R2-W1: `providers: []` en producción cuando no hay credenciales — login sin opciones; abordar en hardening (duplica W4).
+- R2-W2: `SKIP_ENV_VALIDATION=1` permite issuer/credenciales con string vacía en tests — riesgo nulo en prod (Zod valida).
+- R2-W3: Cast `as Adapter` permanece — bloqueado por next-auth upstream (duplica W2).
+- R2-W4: `config.ts` usa `process.env` directo en vez de `env` validado — justificado por ciclo `next.config.js → env.js` (duplica P1).
+- R2-W5: Sin tests de credenciales parciales (ID sin SECRET) — duplica W3.
+- R2-W6: Dev Notes describen `MicrosoftEntraID.tenantId` directo, código usa `issuer` URL — desfase narrativo, no funcional; actualizar al cierre de epic.
+
+---
+
+## Deferred from: code review de 1-4-integrar-keycloak-con-nextauth-js (2026-05-06)
+
+- P1: `config.ts` uses `process.env` directly instead of the validated `env` object from `~/env` — blocked by circular dependency (next.config.js → env.js → config.ts); investigate breaking the cycle or using a separate env utility.
+- W1: `AUTH_MICROSOFT_ENTRA_ID_ID` naming redundancy — renaming requires infra/deployment coordination; non-blocking.
+- W2: `as Adapter` cast for `@auth/prisma-adapter` type conflict — blocked on next-auth upstream; remove when upgrading to v5 stable.
+- W3: Cross-field validation for partial provider pairs (ID set but SECRET absent) — nice-to-have; not blocking for this story.
+- W4: Startup validation ensuring at least one provider is configured — product decision; address in a hardening story.
+- W5: Test code quality: copy-pasted `providerIds` extractor, pervasive `any` casts, mock object shape misrepresents real providers — pre-existing style; no regression introduced.
+
+---
+
 ## Deferred from: code review de 1-1-inicializar-proyecto-con-t3-stack (2026-05-05)
 
 - Discord provider y credenciales son placeholder — reemplazado por Keycloak en Story 1.4
